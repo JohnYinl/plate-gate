@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_extName__",
+  "version": "2.11.0",
+  "default_locale": "zh_CN",
+  "description": "__MSG_extDescription__",
+  "permissions": [
+    "storage",
+    "alarms",
+    "debugger",
+    "scripting",
+    "tabs",
+    "webNavigation",
+    "privacy",
+    "notifications",
+    "declarativeNetRequest",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {"default_icon": {"16":"icon-16.png","24":"icon-24.png","32":"icon-32.png","48":"icon-48.png","128":"icon.png"}},
+  "content_scripts": [
+    {"matches":["http://*/*","https://*/*"],"js":["timezone-main.js"],"run_at":"document_start","all_frames":true,"match_about_blank":true,"match_origin_as_fallback":true,"world":"MAIN"},
+    {"matches":["http://*/*","https://*/*"],"js":["timezone-bridge.js"],"run_at":"document_start","all_frames":true,"match_about_blank":true,"match_origin_as_fallback":true,"world":"ISOLATED"}
+  ],
+  "icons": {"16":"icon-16.png","24":"icon-24.png","32":"icon-32.png","48":"icon-48.png","128":"icon.png"},
+  "sandbox": {
+    "pages": [
+      "map.html"
+    ]
+  },
+  "content_security_policy": {
+    "sandbox": "sandbox allow-scripts; default-src 'none'; script-src 'self' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob: https://tiles.openfreemap.org; child-src 'none'; object-src 'none'"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "map.html"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  }
+}

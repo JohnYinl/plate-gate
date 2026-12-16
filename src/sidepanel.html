@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlateGate · 地域切换 2.11.0</title>
+<link rel="stylesheet" href="ui.css">
+<script type="module" src="panel-entry.js"></script>
+</head>
+<body data-page="sidepanel">
+<div class="sky" aria-hidden="true"></div>
+<main>
+<header><div class="brand"><img src="icon.png" alt="" width="44" height="44"></div>
+<div>
+<small>PLATEGATE · 2.11.0</small>
+<h1>地域切换</h1>
+</div>
+<label class="switch">
+<input id="enabled" type="checkbox" aria-label="总开关"><span>总开关</span></label>
+</header>
+<nav aria-label="功能分区"><button type="button" data-view="0" aria-pressed="true"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6.5q7 4 14 0M5 17.5q7-4 14 0"/></svg>当前</button><button type="button" data-view="1" aria-pressed="false"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.3"/><circle cx="15" cy="17" r="2.3"/></svg>地域</button><button type="button" data-view="2" aria-pressed="false"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4 6v5q0 7 8 10.5Q20 18 20 11V6Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>规则</button><button type="button" data-view="3" aria-pressed="false"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>更多</button></nav>
+<div id="notice" role="status" aria-live="polite"></div>
+<div id="external-change" class="warning" hidden>设置已在别处更新。你的修改还在，请选择要保留的内容。
+<details id="fold-conflicts" open><summary>比较两份设置</summary>
+<label>选择要比较的设置<select id="conflict-section"><option value="environment">环境</option><option value="scope">隐藏范围</option><option value="exclusions">排除名单</option><option value="webrtc">WebRTC</option><option value="worker">独立Worker（高级）</option><option value="presets">地域预设</option><option value="transfer">导入草稿</option></select></label>
+<button id="read-conflicts">读取最新并比较</button><p id="conflict-summary" role="status">尚未比较</p>
+<details><summary>查看编辑前、最新保存和你修改的值（含隐私信息）</summary><div id="conflict-diff" class="diff-list"></div></details>
+<div class="actions"><button id="conflict-adopt">使用最新设置</button><button id="conflict-keep">保留我的修改</button></div>
+<p class="hint">只处理选中的一项，其他修改会保留。保留自己的修改后还要保存。导入文件请重新校验。</p></details>
+<button id="reload-config">放弃所有未保存的修改并重新载入</button></div>
+<div class="view" id="view-0">
+<section id="target-panel">
+<div class="eyebrow">当前网页 <span id="environment-state" class="state-neutral">正在读取</span></div>
+<div class="host"><strong id="site-name">请选择网页</strong><button type="button" id="reload-targets" title="重新读取当前网页" aria-label="重新读取当前网页"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v6h-6M4 20v-6h6M5 8a8 8 0 0 1 15 2M19 16a8 8 0 0 1-15-2"/></svg></button></div>
+<dl id="readings" class="environment-rows awaiting">
+<dt><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>时区</dt><dd><span id="configured-timezone"></span><span id="actual-timezone" class="state-neutral">实测：未检测</span></dd>
+<dt><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg>坐标</dt><dd><span id="configured-location"></span><span id="actual-location" class="state-neutral">实测：未检测</span></dd>
+<dt><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h12M8 2v3M5 8q2 5 7 7M12 5q-1 8-9 12M12 21l5-12 5 12M14 17h6"/></svg>语言</dt><dd><span id="configured-language"></span><span id="actual-language" class="state-neutral">实测：未检测</span></dd>
+</dl><p id="check-meta" class="hint"></p>
+<div class="actions"><button class="primary" id="self-check"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V5a2 2 0 0 1 2-2h4m6 0h4a2 2 0 0 1 2 2v4M3 15v4a2 2 0 0 0 2 2h4m6 0h4a2 2 0 0 0 2-2v-4M3 12h18"/></svg>检测时区和语言</button><button id="geo-check"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg>检测定位</button></div>
+<p class="hint">仅检测主页面。检测定位可能需要你的授权。</p>
+<details><summary>环境检查详情</summary><p class="hint" id="health-policy"></p><pre id="check-result" aria-live="polite">还没有检测此网页</pre></details>
+
+<p id="effect-reason" class="hint"></p>
+<details class="manage"><summary>网页操作与连接详情</summary><label>切换标签时自动跟随<select id="target">
+<option value="">请选择一个普通网页</option>
+</select>
+</label>
+<p id="target-url" class="hint"></p>
+<div class="actions"><button id="exclude">更改本站排除设置</button>
+<button id="repair">重新连接并刷新本页</button>
+</div>
+<p class="hint">更改排除设置后，请到「站点排除」保存。刷新前请先保存网页中填写的内容。</p>
+<details id="connection-info"><summary>连接详情与限制</summary><pre id="connection-details"></pre></details>
+</details>
+<p id="pending" class="warning"></p>
+<button id="apply-pending">应用设置并刷新所有匹配网页</button>
+<details id="fold-application"><summary>查看上次应用结果（所有窗口）</summary><button id="read-application-report">查看每个网页的结果</button><p id="application-meta" role="status">这里显示操作结果。要确认网页读到了什么，请单独检测。</p><div id="application-rows" class="diff-list"></div><p class="hint">只记录本次启动后最后一次操作。重试只影响选中的网页，加载中的网页会等加载完成。网址或设置已变更时，请重新应用。</p></details>
+
+</section>
+<section class="quick"><h2><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6 6.7 1-4.9 4.8L18 21l-6-3.3L6 21l1.2-7.2L2.3 9 9 8Z"/></svg>快速切换</h2><label><select aria-label="地域预设" id="preset-quick">
+<option value="">选择预设</option>
+</select>
+</label>
+<p class="hint" id="plan-preview" aria-live="polite"></p>
+<div class="actions"><button id="apply-preset">应用预设</button>
+<button id="auto-location">恢复跟随 IP</button>
+</div>
+<p class="hint">已打开的网页需手动刷新。</p>
+
+<details><summary>位置与出口 IP</summary><p id="location-summary">暂无数据</p>
+<p id="geo-meta" class="hint">
+</p>
+<button id="refresh-geo">立即检查出口 IP</button>
+</details></section>
+</div>
+<div class="view" id="view-1" hidden><section id="environment"><details id="fold-environment" open><summary>语言、时区与位置</summary><div class="section-content"><p class="hint">这些设置只影响选定的网站，不改变电脑的语言和时区，也不会自动允许网站定位。</p><p id="state-environment" role="status">已保存</p>
+<div class="grid">
+<fieldset>
+<legend>语言</legend>
+<label>搜索常用语言<input id="language-search" type="search" placeholder="中文、日本、English"></label>
+<label>常用语言<select id="language-preset"></select></label>
+<label>
+<input type="checkbox" id="language-enabled">伪装语言（关闭则保持浏览器原生）</label>
+<label>首选语言<input id="language" placeholder="zh-CN">
+</label>
+<label>语言列表（逗号分隔，首项与首选一致）<input id="languages" placeholder="zh-CN,zh">
+</label>
+<label>Accept-Language 请求头<input id="accept-language" placeholder="zh-CN,zh;q=0.9">
+</label>
+</fieldset>
+<fieldset>
+<legend>时区</legend>
+<label>
+<input type="checkbox" id="timezone-enabled">伪装时区</label>
+<label><input type="checkbox" id="timezone-native">原生时区增强（可选）</label>
+<p class="hint">一般无需开启。浏览器拒绝增强时，仍使用网页脚本设置时区。</p><details><summary>哪些地方可能读到系统时区？</summary><p class="hint">网页刚打开时，设置可能还没送到。部分内嵌网页（如 data: 页面）和后台脚本也可能读到系统时区，包括 URL 或模块脚本、SharedWorker 和 ServiceWorker。</p></details>
+<label>时区模式<select id="timezone-mode">
+<option value="auto">自动跟随 IP</option>
+<option value="manual">手动固定</option>
+</select>
+</label>
+<label>IANA 时区<input id="timezone" list="timezones" placeholder="Asia/Shanghai">
+</label>
+<datalist id="timezones"></datalist>
+<label>搜索时区（中文城市 / 地区 / IANA）<input id="timezone-search" type="search" placeholder="例如 巴黎、上海、America"></label>
+<label>匹配时区<select id="timezone-picker" size="5" aria-label="选择固定时区"></select></label>
+<p class="hint">选择或输入时区会切换为「手动固定」并勾选伪装时区；可再选自动跟随 IP。高级 IANA 输入支持浏览器认可的任意时区。</p>
+</fieldset>
+</div>
+<fieldset>
+<legend>手动选点</legend>
+<label>
+<input type="checkbox" id="manual-enabled">使用手动坐标（时区另行选择）</label>
+<div class="grid">
+<label>纬度（-90 至 90，0 有效）<input id="manual-lat" type="number" min="-90" max="90" step="any">
+</label>
+<label>经度（-180 至 180，0 有效）<input id="manual-lng" type="number" min="-180" max="180" step="any">
+</label>
+</div>
+<details id="fold-map">
+<summary>展开交互地图（OpenFreeMap · OpenStreetMap / OpenMapTiles，无需 Key）</summary>
+<div class="actions map-styles" role="group" aria-label="地图风格"><button id="map-style-bright" type="button" aria-pressed="false">Bright</button><button id="map-style-liberty" type="button" aria-pressed="true">Liberty</button><button id="map-style-3d" type="button" aria-pressed="false">3D</button></div>
+<p class="hint">只改变地图外观，不修改坐标草稿或刷新网站。3D 按地图提供的建筑高度数据绘制，不保证实测精度。保持当前位置与缩放，放大至 14 级以上可见建筑（覆盖取决于当地数据）。</p>
+<p id="map-state-compare" class="hint" role="status">当前显示 / 已保存偏好尚未核对</p><button id="read-map-snapshot">只读核对地图偏好</button>
+<p id="map-style-status" class="hint" role="status"></p><button id="map-style-save-retry" type="button" hidden>重试记住风格</button>
+<iframe id="map-frame" title="地图选取经纬度">
+</iframe>
+</details>
+<p class="hint">地图选点后请保存。经纬度可以是 0，不能留空。</p>
+</fieldset>
+<p class="hint">「保存并应用」会刷新所有窗口中符合范围的网页，请先保存网页内容。加载中的网页稍后刷新。此操作不会改变代理或公网 IP。</p>
+<div class="actions"><button id="save-apply-environment" class="primary">保存并应用</button><button id="save-environment">仅保存，稍后应用</button></div>
+<button id="undo-environment">撤销此处修改</button></div></details></section>
+<section id="presets"><details id="fold-presets"><summary>地域预设</summary><div class="section-content"><p class="hint">每项都可以保持原样。保存后，在首页选择预设并应用。</p><p id="state-presets" role="status">已保存</p>
+<label>已保存预设<select id="preset-editor">
+<option value="">新建预设</option>
+</select>
+</label>
+<div class="grid">
+<label>名称（唯一，最多60字）<input id="preset-name" maxlength="60">
+</label>
+<label>位置<select id="preset-location-mode"><option value="fixed">指定坐标</option><option value="auto">跟随出口 IP</option><option value="keep">保持原样</option></select></label>
+<label>时区<select id="preset-zone-mode"><option value="fixed">指定时区</option><option value="auto">自动获取</option><option value="keep">保持原样</option></select></label>
+<label id="preset-zone-field">时区名称<input id="preset-timezone" placeholder="Asia/Tokyo" list="timezones">
+</label>
+<label id="preset-lat-field">纬度<input id="preset-lat" type="number" min="-90" max="90" step="any">
+</label>
+<label id="preset-lng-field">经度<input id="preset-lng" type="number" min="-180" max="180" step="any">
+</label>
+</div>
+<div class="actions">
+<button id="preset-from-manual">填入手动坐标和时区</button>
+<label>语言<select id="preset-language-mode"><option value="keep">保持原样</option><option value="system">恢复浏览器语言</option><option value="custom">自定义语言与请求头</option></select></label>
+<div id="preset-language-fields" hidden><label>语言顺序（首项优先）<input id="preset-languages" placeholder="ja-JP, ja"></label><label>请求头 Accept-Language<input id="preset-header" placeholder="ja-JP,ja;q=0.9"></label><button id="preset-copy-language">填入当前语言草稿</button></div>
+<button id="preset-save">保存预设（不应用）</button>
+<button id="preset-delete">删除所选预设</button>
+</div>
+<p class="hint">新预设不能重名。要修改已有预设，请先选中它。保存后，到「位置与出口 IP」选择并应用。</p>
+<button id="undo-presets">撤销此处修改</button></div></details></section>
+
+
+
+</div>
+<div class="view" id="view-2" hidden><section id="scope"><details id="fold-scope"><summary>隐藏范围</summary><div class="section-content">
+<p class="hint">选择哪些网站使用设置的位置、时区和语言。内网和排除名单中的网站始终例外。WebRTC 单独设置。 更改名单后请保存。已打开的网页不会自动刷新。自定义名单仅在「自定义域名」模式限制范围。</p>
+<p id="state-scope" role="status">已保存</p><label>隐藏范围<select id="scope-mode"><option value="all">全部公网网站</option><option value="custom">自定义域名</option></select></label>
+<button id="scope-add-current">添加当前站点（草稿）</button><p id="scope-reason" class="hint"></p>
+<ul id="scope-list" class="domain-list"></ul>
+<label>输入域名，例如 example.com<input id="scope-new" placeholder="example.com"></label><button id="scope-add">加入列表</button>
+<details><summary>批量编辑（每行一个域名，不含网址前缀和路径）</summary><textarea id="scope-domains" rows="5"></textarea></details>
+<div class="actions"><button id="save-scope" class="primary">保存隐藏范围</button><button id="undo-scope">撤销此处修改</button></div>
+</div></details></section>
+<section id="exclusions"><details id="fold-exclusions"><summary>站点排除</summary><div class="section-content">
+<p class="hint">名单中的网站及其子域使用浏览器原有设置。删除父域也会影响其子域。此处不影响 WebRTC。 更改名单后请保存。已打开的网页不会自动刷新。</p>
+<p id="state-exclusions" role="status">已保存</p>
+<button id="exclusions-add-current">当前站点加入 / 取消排除（草稿）</button><p id="exclusions-reason" class="hint"></p>
+<ul id="exclusions-list" class="domain-list"></ul>
+<label>输入域名，例如 example.com<input id="exclusions-new" placeholder="example.com"></label><button id="exclusions-add">加入列表</button>
+<details><summary>批量编辑域名（每行一个，无协议或路径）</summary><textarea id="excluded-domains" rows="5"></textarea></details>
+<div class="actions"><button id="save-exclusions" class="primary">保存排除名单</button><button id="undo-exclusions">撤销此处修改</button></div>
+</div></details></section>
+<section id="webrtc"><details id="fold-webrtc"><summary>WebRTC 地址保护</summary><div class="section-content">
+<p class="hint">减少网页通过音视频连接获取网络地址的机会。影响当前浏览器配置下的所有普通窗口，包括已排除的网站。</p><p id="state-webrtc" role="status">已保存</p>
+<p id="webrtc-live" role="status">正在检查当前策略…</p>
+<label>WebRTC 策略<select id="webrtc-mode"><option value="off">交给浏览器或其他扩展管理</option><option value="compatible">兼容 · 只用默认公网接口</option><option value="strict">严格 · 限制不经过代理的 UDP</option></select></label>
+<p class="hint">已用 AdGuard 保护地址时，选第一项即可。严格模式可能影响通话。关闭总开关会交还控制权。</p>
+<label><input type="checkbox" id="webrtc-confirm">确认立即应用到所有普通窗口，无需刷新</label>
+<button id="save-webrtc" class="primary">保存并应用 WebRTC</button><button id="undo-webrtc">撤销此处修改</button>
+<details><summary>检查当前由谁管理 WebRTC</summary><button id="read-webrtc-control">检查浏览器设置</button><pre id="webrtc-control" role="status">未读取；保存值不代表当前实际策略。</pre><p class="hint">只读取浏览器设置，不发起网络测试。其他扩展或单位策略可能覆盖你的选择。</p></details>
+</div></details></section>
+<section id="worker"><details id="fold-worker"><summary>后台脚本保护（高级）</summary><div class="section-content">
+<p class="hint">建议保持关闭。只有在网站通过共享后台脚本（SharedWorker）读取环境时，才考虑开启。关闭此项不影响常规网页保护。</p>
+<p class="warning">开启后也会检查其他独立脚本。连接前脚本仍可能读到系统设置，共享脚本的语言不一定能更改。关闭后若提示连接未释放，请重试关闭。旧版遗留连接可能需要在浏览器中手动检查。</p>
+<p id="state-worker" role="status">已保存</p>
+<label><input type="checkbox" id="worker-enabled">尝试连接独立后台脚本</label>
+<label><input type="checkbox" id="worker-confirm">我了解连接可能延迟或无法自动断开，确认开启</label>
+<div class="actions"><button id="save-worker" class="primary">保存设置或重试关闭</button><button id="undo-worker">撤销此处修改</button></div>
+</div></details></section>
+</div>
+<div class="view" id="view-3" hidden><section id="transfer"><details id="fold-transfer"><summary>配置导入与导出</summary><div class="section-content"><p id="state-transfer" role="status">已保存</p>
+<p class="warning">导出含站点列表、语言、时区、坐标与地域预设，属于敏感本地文件。不要公开分享。运行状态、标签 ID、自检与诊断不会导出。</p>
+<button id="export-config">导出配置 JSON</button>
+<p class="hint">回退文件会省略新版地域预设。请先导出完整配置。</p><button id="export-v5">导出 2.6.0 回退配置</button>
+<button id="export-legacy">导出旧版回退配置</button>
+<label>选择本地 JSON 文件<input id="import-file" type="file" accept=".json,application/json">
+</label>
+<label>或粘贴配置 JSON<textarea id="import-text" rows="7" spellcheck="false">
+</textarea>
+</label>
+<button id="preview-import">只读校验与差异预览</button>
+<p id="import-effect" role="status">尚未校验；没有写入。</p><div id="import-diff" class="diff-list"></div>
+<details><summary>完整已校验文件 JSON（含敏感配置）</summary><pre id="import-preview">尚未预览</pre></details>
+<label>
+<input type="checkbox" id="import-worker">导入后台脚本保护设置。我了解连接可能延迟或无法自动断开。不勾选则保持原设置。</label><label>
+<input type="checkbox" id="import-webrtc">确认导入 WebRTC，立即影响浏览器全局地址保护（不选则保留当前设置）</label>
+<label>
+<input type="checkbox" id="import-open-tabs">确认应用到已开页面并安全刷新（先保存表单）</label>
+<button id="confirm-import" disabled class="primary">确认导入已预览配置</button>
+<p class="hint">默认不刷新网页。新请求会使用新设置，已打开的网页可能需要刷新。设置有变化时请重新预览。</p>
+<button id="undo-transfer">撤销此处修改</button></div></details></section>
+<section><h2>排查问题</h2><details id="fold-snapshot"><summary>排查问题 · 当前设置与状态</summary><label><input id="snapshot-sensitive" type="checkbox">包含扩展 ID 等身份信息（分享前请检查）</label><div class="actions"><button id="read-snapshot">读取当前状态快照</button><button id="copy-snapshot">复制当前快照</button></div><p id="snapshot-status" role="status">尚未读取。默认脱敏，不自动上传。</p><label>快照 JSON<textarea id="snapshot-report" readonly rows="8"></textarea></label><p class="hint">地图当前显示的风格可能与已保存的偏好不同。下方可查看最近的操作记录。</p></details>
+<details id="fold-diagnostics"><summary>排查问题 · 最近的操作记录</summary><div class="actions"><button id="read-diagnostics">预览报告</button><button id="copy-diagnostics">复制预览</button><button id="clear-diagnostics">清空近期事件</button></div><label>可手动复制<textarea id="diagnostic-report" readonly rows="7"></textarea></label><p class="hint">最多100条会话事件，不记录站点、坐标或原始错误。</p></details>
+</section></div>
+</main>
+</body>
+</html>

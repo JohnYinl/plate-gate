@@ -1,0 +1,7 @@
+/reports/
+/dist/
+/node_modules/
+*.log
+*.zip
+.env*
+__pycache__/

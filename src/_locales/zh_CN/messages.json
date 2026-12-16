@@ -1,0 +1,227 @@
+{
+  "extName": {
+    "message": "PlateGate · 地域切换"
+  },
+  "extDescription": {
+    "message": "统一浏览器位置、时区和语言，保留 WebRTC 地址保护。"
+  },
+  "brandTitle": {
+    "message": "PlateGate"
+  },
+  "brandNote": {
+    "message": "地域切换"
+  },
+  "masterSectionTitle": {
+    "message": "插件功能"
+  },
+  "masterEnableButton": {
+    "message": "启用"
+  },
+  "masterDisableButton": {
+    "message": "关闭"
+  },
+  "masterLoading": {
+    "message": "插件状态加载中..."
+  },
+  "masterEnabledStatus": {
+    "message": "插件功能已启用"
+  },
+  "masterDisabledStatus": {
+    "message": "插件功能已关闭，刷新当前网页后完全生效"
+  },
+  "masterReadFailed": {
+    "message": "读取插件状态失败"
+  },
+  "masterSaving": {
+    "message": "正在切换插件状态..."
+  },
+  "masterSaveFailed": {
+    "message": "切换失败"
+  },
+  "environmentSectionTitle": {
+    "message": "统一环境"
+  },
+  "environmentReattachButton": {
+    "message": "重新附加当前页"
+  },
+  "environmentLoading": {
+    "message": "统一环境状态加载中..."
+  },
+  "environmentAttached": {
+    "message": "统一环境已附加"
+  },
+  "environmentAttaching": {
+    "message": "正在附加统一环境..."
+  },
+  "environmentDetached": {
+    "message": "统一环境未附加"
+  },
+  "environmentBlocked": {
+    "message": "统一环境已被 DevTools 断开"
+  },
+  "environmentUnsupported": {
+    "message": "当前页面不支持统一环境模式"
+  },
+  "environmentError": {
+    "message": "统一环境附加失败"
+  },
+  "environmentReattaching": {
+    "message": "正在重新附加并刷新当前页..."
+  },
+  "environmentExcluded": {
+    "message": "当前域名未启用隐藏"
+  },
+  "siteScopeSectionTitle": {
+    "message": "隐藏范围"
+  },
+  "siteScopeAllMode": {
+    "message": "全部网站"
+  },
+  "siteScopeCustomMode": {
+    "message": "自定义域名"
+  },
+  "siteScopeDomainsPlaceholder": {
+    "message": "example.com\nplatform.trans.eu"
+  },
+  "siteScopeNote": {
+    "message": "每行或逗号分隔；example.com 同时匹配其子域名。仅控制语言、时区和定位隐藏，WebRTC 仍全局生效。"
+  },
+  "siteScopeSaveButton": {
+    "message": "保存隐藏范围"
+  },
+  "siteScopeLoading": {
+    "message": "隐藏范围加载中..."
+  },
+  "siteScopeAllStatus": {
+    "message": "语言、时区和定位对全部网站隐藏"
+  },
+  "siteScopeCustomStatus": {
+    "message": "仅对自定义域名隐藏"
+  },
+  "siteScopeEmptyStatus": {
+    "message": "自定义模式尚未添加域名"
+  },
+  "siteScopeReadFailed": {
+    "message": "读取隐藏范围失败"
+  },
+  "siteScopeSaving": {
+    "message": "正在保存隐藏范围..."
+  },
+  "siteScopeSaveFailed": {
+    "message": "保存隐藏范围失败"
+  },
+  "languageSectionTitle": {
+    "message": "语言伪装"
+  },
+  "timezoneSectionTitle": {
+    "message": "时区伪装"
+  },
+  "webRtcSectionTitle": {
+    "message": "模式"
+  },
+  "webRtcStrictMode": {
+    "message": "严格模式"
+  },
+  "webRtcCompatibleMode": {
+    "message": "兼容模式"
+  },
+  "webRtcOffMode": {
+    "message": "不接管"
+  },
+  "labelEnabled": {
+    "message": "启用"
+  },
+  "labelLanguage": {
+    "message": "语言"
+  },
+  "labelTimezoneMode": {
+    "message": "模式"
+  },
+  "labelTimezone": {
+    "message": "时区"
+  },
+  "timezoneAutoMode": {
+    "message": "跟随 IP"
+  },
+  "timezoneManualMode": {
+    "message": "手动指定"
+  },
+  "saveEnableButton": {
+    "message": "启用"
+  },
+  "saveLanguageButton": {
+    "message": "保存语言"
+  },
+  "saveTimezoneButton": {
+    "message": "保存时区"
+  },
+  "refreshButton": {
+    "message": "立即刷新"
+  },
+  "refreshingButton": {
+    "message": "刷新中..."
+  },
+  "languageLoading": {
+    "message": "语言状态加载中..."
+  },
+  "timezoneLoading": {
+    "message": "时区状态加载中..."
+  },
+  "fieldCountry": {
+    "message": "国家"
+  },
+  "fieldLatitude": {
+    "message": "纬度"
+  },
+  "fieldLongitude": {
+    "message": "经度"
+  },
+  "fieldTimezone": {
+    "message": "时区"
+  },
+  "fieldUpdatedAt": {
+    "message": "更新于"
+  },
+  "loading": {
+    "message": "加载中..."
+  },
+  "noData": {
+    "message": "暂无数据"
+  },
+  "notAvailable": {
+    "message": "N/A"
+  },
+  "languageEnabledPrefix": {
+    "message": "已启用"
+  },
+  "languageDisabled": {
+    "message": "未启用语言伪装"
+  },
+  "languageReadFailed": {
+    "message": "读取语言配置失败"
+  },
+  "languageSaving": {
+    "message": "正在保存语言配置..."
+  },
+  "timezoneEnabledPrefix": {
+    "message": "已启用"
+  },
+  "timezoneAutoPrefix": {
+    "message": "跟随 IP"
+  },
+  "timezoneDisabled": {
+    "message": "未启用时区伪装"
+  },
+  "timezoneReadFailed": {
+    "message": "读取时区配置失败"
+  },
+  "timezoneSaving": {
+    "message": "正在保存时区配置..."
+  },
+  "timezoneSaveFailed": {
+    "message": "保存失败"
+  },
+  "unknownError": {
+    "message": "未知错误"
+  }
+}

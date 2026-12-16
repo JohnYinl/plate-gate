@@ -1,0 +1,22 @@
+{
+  "sources": {
+    "src/content/injected/state.ts": "4ddf410a9b1524d219e266f27661b6bcbad823762ab5227e3632a33f6c68f297",
+    "src/content/injected/timezone-helpers.ts": "5db3834c7a9121e3337fdd2267b999daef8759905acbd4ac1a80545a6863a46c",
+    "src/content/injected/function-masking.ts": "43bd00bf870b59e18379871170987ada5f7f8aa579cf23699b81b1601d307006",
+    "src/content/injected/date-constructor.ts": "af440bc3942397fffe12d1b4dc5cf87e9afd3bec1bbbdc1ec65808ff5bdf07d7",
+    "src/content/injected/date-getters.ts": "a156b4da6ae8d7163d3f89a1ccddc3cb79dc46c30b41b01b9ada7fd122185a90",
+    "src/content/injected/date-setters.ts": "05182371b53d8a0ee1b83c0f401448762ec9839cca74e4ebafd855da926ebffa",
+    "src/content/injected/date-formatting.ts": "42b1e383d183a4b88f9b4a7cf625e511479eef6552062a95f9fe14dd65910e9c",
+    "src/content/injected/timezone-overrides.ts": "a9ed477f13b4bd94b566bed96777e631438bbcc1ef7035efbaa1a6dc71c7d83a",
+    "src/content/injected/temporal.ts": "add5aa7750f97c85cf7795a9d9f50da78b0ca7bba0489585c4cce81282e9d835",
+    "src/content/injected/document-overrides.ts": "0384d35cf1eeff04a7fcff1614b600da898353ac0d38fffe4f298ae260f12a87",
+    "src/content/injected/iframe-patching.ts": "74055cbf2140a2b81f0a5767226d81e1142f52895de722c27b8a3ff49cc941a6",
+    "src/content/injected/dom-insertion.ts": "edc126933983cebbef81017c607d57a3c52c32f021e79dc1537ea0afdcb7d1bd",
+    "src/content/injected/worker-patching.ts": "c622d61f8b30bcd5fc4a5915e4cb6c8a890c0a4562f020b6199a695437a4c9f3",
+    "src/content/injected/worker-relay.ts": "cb98e4bb49d0c0bc34fb85d00a216221c114ce677c1e50b0f739d651daf9fbf1",
+    "src/content/injected/worker-data-url.ts": "6dcd289b47e7e69e78af8fad1ae0c9b3ce65fdff9122505c4ac72ae64af7e54b",
+    "src/shared/native-offset-precision.ts": "f682fbb31ffb59a89dc7a0167e36e0f1c69ead89ef7749b82d5a7d05776b1c4a",
+    "src/shared/worker-payload.ts": "601d5a9de971abca8e6569484ca902be7800c78dd3216f164f6fb81066117442"
+  },
+  "bundle": "dc782fc997a56e5e563f573e4c601cced5c9fe633a7e4f5f2cb39418a7c36eeb"
+}

@@ -1,0 +1,20 @@
+import { mountSidepanel } from './sidepanel.js';
+import { mountMapPanel } from './ui/map-panel.js';
+import { mountObservations } from './ui/observations.js';
+import { mountPresets } from './ui/presets.js';
+import { mountTransfer } from './ui/transfer.js';
+import { mountReports } from './ui/reports.js';
+import { mountSelectors } from './ui/selectors.js';
+import { mountDomainList } from './ui/domain-list.js';
+import { mountDrafts } from './ui/drafts.js';
+import './navigation.js';
+
+mountSidepanel();
+mountMapPanel();
+mountObservations();
+mountPresets();
+mountTransfer();
+mountReports();
+mountSelectors();
+mountDomainList();
+mountDrafts();

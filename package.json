@@ -1,0 +1,16 @@
+{
+  "name": "plate-gate",
+  "version": "2.11.0",
+  "private": true,
+  "description": "PlateGate · Regional settings for Chromium browsers",
+  "scripts": {
+    "test": "node scripts/run-regressions.cjs",
+    "test:native": "node scripts/timezone-browser.cjs chrome edge",
+    "test:soak": "node scripts/run-soak.cjs",
+    "build": "node scripts/build-icon.cjs && node scripts/build-timezone.cjs && node scripts/module-audit.cjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "Apache-2.0"
+}

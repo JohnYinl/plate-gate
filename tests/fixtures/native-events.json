@@ -1,0 +1,68 @@
+[
+  {
+    "event": "Target.attachedToTarget",
+    "params": {
+      "sessionId": "fixture-0",
+      "targetInfo": {
+        "attached": true,
+        "browserContextId": "fixture-1",
+        "canAccessOpener": false,
+        "parentFrameId": "fixture-2",
+        "parentId": "fixture-2",
+        "pid": 100,
+        "targetId": "fixture-3",
+        "title": "",
+        "type": "iframe",
+        "url": ""
+      },
+      "waitingForDebugger": true
+    },
+    "source": {
+      "tabId": 1
+    }
+  },
+  {
+    "event": "Target.attachedToTarget",
+    "params": {
+      "sessionId": "fixture-4",
+      "targetInfo": {
+        "attached": true,
+        "browserContextId": "fixture-1",
+        "canAccessOpener": false,
+        "parentFrameId": "fixture-2",
+        "parentId": "fixture-2",
+        "pid": 101,
+        "targetId": "fixture-5",
+        "title": "blob:http://flat.pagefirst.test:8080/00000000-0000-4000-8000-000000000001",
+        "type": "worker",
+        "url": "blob:http://flat.pagefirst.test:8080/00000000-0000-4000-8000-000000000001"
+      },
+      "waitingForDebugger": false
+    },
+    "source": {
+      "tabId": 1
+    }
+  },
+  {
+    "event": "Target.attachedToTarget",
+    "params": {
+      "sessionId": "fixture-6",
+      "targetInfo": {
+        "attached": true,
+        "browserContextId": "fixture-1",
+        "canAccessOpener": false,
+        "parentFrameId": "fixture-2",
+        "parentId": "fixture-2",
+        "pid": 102,
+        "targetId": "fixture-7",
+        "title": "data:application/javascript,function%20env()%7Breturn%20%7Btimezone%3AIntl.DateTimeFormat().resolvedOptions().timeZone%2Clocale%3AIntl.DateTimeFormat().resolvedOptions().locale%2CnumberLocale%3AIntl.NumberFormat().resolvedOptions().locale%2Clanguage%3Anavigator.language%2Clanguages%3AArray.from(navigator.languages)%2Cua%3Anavigator.userAgent%2Cplatform%3Anavigator.platform%2Cscope%3Aself.constructor.name%2Coffset%3Anew%20Date('2026-01-15T12%3A00%3A00Z').getTimezoneOffset()%7D%7D%3Bconst%20instance%3Dcrypto.randomUUID%3Fcrypto.randomUUID()%3AMath.random().toString()%3Bself.onmessage%3De%3D%3E%7Bif(e.data%3D%3D%3D'close')%7Bself.close()%3Breturn%3B%7DpostMessage(%7B...env()%2Cinstance%7D)%7D%3B",
+        "type": "worker",
+        "url": "data:application/javascript,function%20env()%7Breturn%20%7Btimezone%3AIntl.DateTimeFormat().resolvedOptions().timeZone%2Clocale%3AIntl.DateTimeFormat().resolvedOptions().locale%2CnumberLocale%3AIntl.NumberFormat().resolvedOptions().locale%2Clanguage%3Anavigator.language%2Clanguages%3AArray.from(navigator.languages)%2Cua%3Anavigator.userAgent%2Cplatform%3Anavigator.platform%2Cscope%3Aself.constructor.name%2Coffset%3Anew%20Date('2026-01-15T12%3A00%3A00Z').getTimezoneOffset()%7D%7D%3Bconst%20instance%3Dcrypto.randomUUID%3Fcrypto.randomUUID()%3AMath.random().toString()%3Bself.onmessage%3De%3D%3E%7Bif(e.data%3D%3D%3D'close')%7Bself.close()%3Breturn%3B%7DpostMessage(%7B...env()%2Cinstance%7D)%7D%3B"
+      },
+      "waitingForDebugger": false
+    },
+    "source": {
+      "tabId": 1
+    }
+  }
+]

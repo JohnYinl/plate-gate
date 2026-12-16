@@ -1,0 +1,227 @@
+{
+  "extName": {
+    "message": "PlateGate · Region Switcher"
+  },
+  "extDescription": {
+    "message": "Unify browser location, timezone and language with WebRTC address protection."
+  },
+  "brandTitle": {
+    "message": "PlateGate"
+  },
+  "brandNote": {
+    "message": "Region Switcher"
+  },
+  "masterSectionTitle": {
+    "message": "Extension"
+  },
+  "masterEnableButton": {
+    "message": "Enable"
+  },
+  "masterDisableButton": {
+    "message": "Disable"
+  },
+  "masterLoading": {
+    "message": "Loading extension status..."
+  },
+  "masterEnabledStatus": {
+    "message": "Extension enabled"
+  },
+  "masterDisabledStatus": {
+    "message": "Extension disabled; refresh current pages to fully apply"
+  },
+  "masterReadFailed": {
+    "message": "Failed to read extension status"
+  },
+  "masterSaving": {
+    "message": "Switching extension status..."
+  },
+  "masterSaveFailed": {
+    "message": "Switch failed"
+  },
+  "environmentSectionTitle": {
+    "message": "Unified Environment"
+  },
+  "environmentReattachButton": {
+    "message": "Reattach Current Page"
+  },
+  "environmentLoading": {
+    "message": "Loading unified environment status..."
+  },
+  "environmentAttached": {
+    "message": "Unified environment attached"
+  },
+  "environmentAttaching": {
+    "message": "Attaching unified environment..."
+  },
+  "environmentDetached": {
+    "message": "Unified environment not attached"
+  },
+  "environmentBlocked": {
+    "message": "Unified environment detached by DevTools"
+  },
+  "environmentUnsupported": {
+    "message": "Unified environment is unavailable on this page"
+  },
+  "environmentError": {
+    "message": "Unified environment attach failed"
+  },
+  "environmentReattaching": {
+    "message": "Reattaching and refreshing current page..."
+  },
+  "environmentExcluded": {
+    "message": "Hiding is disabled for this domain"
+  },
+  "siteScopeSectionTitle": {
+    "message": "Hiding Scope"
+  },
+  "siteScopeAllMode": {
+    "message": "All Websites"
+  },
+  "siteScopeCustomMode": {
+    "message": "Custom Domains"
+  },
+  "siteScopeDomainsPlaceholder": {
+    "message": "example.com\nplatform.trans.eu"
+  },
+  "siteScopeNote": {
+    "message": "One per line or comma-separated; example.com also matches its subdomains. This controls language, timezone, and geolocation hiding only; WebRTC remains global."
+  },
+  "siteScopeSaveButton": {
+    "message": "Save Hiding Scope"
+  },
+  "siteScopeLoading": {
+    "message": "Loading hiding scope..."
+  },
+  "siteScopeAllStatus": {
+    "message": "Language, timezone, and geolocation hiding applies to all websites"
+  },
+  "siteScopeCustomStatus": {
+    "message": "Hiding applies only to custom domains"
+  },
+  "siteScopeEmptyStatus": {
+    "message": "No domains have been added in custom mode"
+  },
+  "siteScopeReadFailed": {
+    "message": "Failed to read hiding scope"
+  },
+  "siteScopeSaving": {
+    "message": "Saving hiding scope..."
+  },
+  "siteScopeSaveFailed": {
+    "message": "Failed to save hiding scope"
+  },
+  "languageSectionTitle": {
+    "message": "Language Spoofing"
+  },
+  "timezoneSectionTitle": {
+    "message": "Timezone Spoofing"
+  },
+  "webRtcSectionTitle": {
+    "message": "Mode"
+  },
+  "webRtcStrictMode": {
+    "message": "Strict"
+  },
+  "webRtcCompatibleMode": {
+    "message": "Compatible"
+  },
+  "webRtcOffMode": {
+    "message": "Release extension control"
+  },
+  "labelEnabled": {
+    "message": "Enabled"
+  },
+  "labelLanguage": {
+    "message": "Language"
+  },
+  "labelTimezoneMode": {
+    "message": "Mode"
+  },
+  "labelTimezone": {
+    "message": "Timezone"
+  },
+  "timezoneAutoMode": {
+    "message": "Follow IP"
+  },
+  "timezoneManualMode": {
+    "message": "Manual"
+  },
+  "saveEnableButton": {
+    "message": "Enable"
+  },
+  "saveLanguageButton": {
+    "message": "Save Language"
+  },
+  "saveTimezoneButton": {
+    "message": "Save Timezone"
+  },
+  "refreshButton": {
+    "message": "Refresh"
+  },
+  "refreshingButton": {
+    "message": "Refreshing..."
+  },
+  "languageLoading": {
+    "message": "Loading language status..."
+  },
+  "timezoneLoading": {
+    "message": "Loading timezone status..."
+  },
+  "fieldCountry": {
+    "message": "Country"
+  },
+  "fieldLatitude": {
+    "message": "Latitude"
+  },
+  "fieldLongitude": {
+    "message": "Longitude"
+  },
+  "fieldTimezone": {
+    "message": "Timezone"
+  },
+  "fieldUpdatedAt": {
+    "message": "Updated"
+  },
+  "loading": {
+    "message": "Loading..."
+  },
+  "noData": {
+    "message": "No data"
+  },
+  "notAvailable": {
+    "message": "N/A"
+  },
+  "languageEnabledPrefix": {
+    "message": "Enabled"
+  },
+  "languageDisabled": {
+    "message": "Language spoofing disabled"
+  },
+  "languageReadFailed": {
+    "message": "Failed to read language config"
+  },
+  "languageSaving": {
+    "message": "Saving language config..."
+  },
+  "timezoneEnabledPrefix": {
+    "message": "Enabled"
+  },
+  "timezoneAutoPrefix": {
+    "message": "Follow IP"
+  },
+  "timezoneDisabled": {
+    "message": "Timezone spoofing disabled"
+  },
+  "timezoneReadFailed": {
+    "message": "Failed to read timezone config"
+  },
+  "timezoneSaving": {
+    "message": "Saving timezone config..."
+  },
+  "timezoneSaveFailed": {
+    "message": "Save failed"
+  },
+  "unknownError": {
+    "message": "Unknown error"
+  }
+}
