@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const vm=require('node:vm');
 const {harness}=require('./runtime-harness.cjs');
 const url='https://example.com/a';
-const data={url,origin:'https://example.com',latitude:0,longitude:0,languages:['ja-JP','ja']};
+const data={url,origin:'https://example.com',latitude:0,longitude:0,accuracy:50,languages:['ja-JP','ja']};
 function page(){
  const h=harness();
  const context=vm.createContext({location:new URL(url),navigator:Object.create({language:'en-US'}),setTimeout});

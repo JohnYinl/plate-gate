@@ -8,7 +8,7 @@ const {harness}=require('./runtime-harness.cjs');
 
 test('Both native entry points form complete, statically checked import graphs',()=>{
  const result=audit();
- assert.equal(result['background.js'].modules,24);
+ assert.equal(result['background.js'].modules,25);
  assert.equal(result['panel-entry.js'].modules,15);
  const manifest=JSON.parse(fs.readFileSync(path.join(root,'manifest.json')));
  assert.equal(manifest.background.type,'module');

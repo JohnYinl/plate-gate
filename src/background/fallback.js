@@ -68,7 +68,7 @@ function fallbackSpoofMainWorld(config) {
     let sequence=0;
     const watches=new Set();
     const position=()=>({timestamp:Date.now(),coords:{
-      latitude:config.latitude,longitude:config.longitude,accuracy:50,
+      latitude:config.latitude,longitude:config.longitude,accuracy:config.accuracy,
       altitude:null,altitudeAccuracy:null,heading:null,speed:null
     }});
     const deliver=(ok,id)=>{
@@ -164,7 +164,7 @@ function injectFallbackSpoof(tabId,url) {
         return false;
       }
       const config={url,origin:new URL(url).origin,latitude:profile.location?.latitude??null,
-        longitude:profile.location?.longitude??null,languages:applicability.language?profile.languages:null};
+        longitude:profile.location?.longitude??null,accuracy:profile.location?.accuracy,languages:applicability.language?profile.languages:null};
       // Pin recipients to committed documents. A disappearing child is optional.
       const frames=await chrome.webNavigation.getAllFrames({tabId});
       const top=frames?.find(f=>f.frameId===0);

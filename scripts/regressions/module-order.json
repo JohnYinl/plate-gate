@@ -6,6 +6,7 @@
     "diagnostics.js",
     "service.js",
     "timezone-runtime.js",
+    "background/precision.js",
     "background/environment.js",
     "background/environment-store.js",
     "background/site-navigation.js",

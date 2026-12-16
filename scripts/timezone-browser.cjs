@@ -66,7 +66,7 @@ async function main(){
    await cdp.call('Target.detachFromTarget',{sessionId:baseSession.sessionId});
    const perf=bench?require('./performance.cjs')({cdp,origin,other,until,sleep,check}):null;
    if(bench)await perf.reference(baseline);
-   const earlierPeer=!soak&&!bench&&!beforePrivacy&&!screenshotOnly&&version==='2.11.0' ? await require('./webrtc-browser.cjs').prepareEarlierPeer(profile,cdp) : null;
+   const earlierPeer=!soak&&!bench&&!beforePrivacy&&!screenshotOnly&&version==='2.12.0' ? await require('./webrtc-browser.cjs').prepareEarlierPeer(profile,cdp) : null;
    const loaded=await cdp.call('Extensions.loadUnpacked',{path:path.join(root,'src')});
    const bg=await until(async()=>{const {targetInfos}=await cdp.call('Target.getTargets');return targetInfos.find(t=>t.type==='service_worker'&&t.url==='chrome-extension://'+loaded.id+'/background.js');},'扩展后台启动');
    const bgSession=backgroundSession=(await cdp.call('Target.attachToTarget',{targetId:bg.targetId,flatten:true})).sessionId;
@@ -98,7 +98,7 @@ async function main(){
     if(busy||epoch!==lastEpoch){lastEpoch=epoch;quietSince=Date.now();}
     return !busy&&Date.now()-quietSince>600;
    },'侧栏目标与连接稳定');
-   await cdp.evaluate('document.getElementById("self-check").click()',panel.sid);try{await until(()=>cdp.evaluate('document.getElementById("actual-timezone").className==="state-success"',panel.sid),'侧栏显式时区实测');}catch(error){entry.侧栏失败状态=await cdp.evaluate('({状态:document.getElementById("environment-state").textContent,实测:document.getElementById("actual-timezone").textContent,详情:document.getElementById("check-result").textContent})',panel.sid);throw error;}const panelState=await cdp.evaluate('({标题:document.title,品牌:document.querySelector("header small").textContent,名称:document.querySelector("header h1").textContent,模式:document.getElementById("environment-state").textContent,说明:document.getElementById("effect-reason").textContent,时区实测:document.getElementById("actual-timezone").textContent})',panel.sid);assert.equal(panelState.标题,'PlateGate · 地域切换 '+version);assert.equal(panelState.品牌,'PLATEGATE · '+version);assert.equal(panelState.名称,'地域切换');assert.match(panelState.说明,/首次|Worker/);assert.doesNotMatch(panelState.模式,/异常/);assert.doesNotMatch(panelState.说明,/Internal error/);check('真实侧栏绑定目标并显式实测',panelState);if(version==='2.11.0')await until(()=>cdp.evaluate("document.getElementById('health-policy').textContent.includes('WebRTC')",panel.sid),'WebRTC 策略回读');entry.截图说明='侧栏作为独立扩展页加载，目标网页保持活动。';await cdp.call('Emulation.setDeviceMetricsOverride',{width:380,height:830,deviceScaleFactor:1,mobile:false},panel.sid);
+   await cdp.evaluate('document.getElementById("self-check").click()',panel.sid);try{await until(()=>cdp.evaluate('document.getElementById("actual-timezone").className==="state-success"',panel.sid),'侧栏显式时区实测');}catch(error){entry.侧栏失败状态=await cdp.evaluate('({状态:document.getElementById("environment-state").textContent,实测:document.getElementById("actual-timezone").textContent,详情:document.getElementById("check-result").textContent})',panel.sid);throw error;}const panelState=await cdp.evaluate('({标题:document.title,品牌:document.querySelector("header small").textContent,名称:document.querySelector("header h1").textContent,模式:document.getElementById("environment-state").textContent,说明:document.getElementById("effect-reason").textContent,时区实测:document.getElementById("actual-timezone").textContent})',panel.sid);assert.equal(panelState.标题,'PlateGate · 地域切换 '+version);assert.equal(panelState.品牌,'PLATEGATE · '+version);assert.equal(panelState.名称,'地域切换');assert.match(panelState.说明,/首次|Worker/);assert.doesNotMatch(panelState.模式,/异常/);assert.doesNotMatch(panelState.说明,/Internal error/);check('真实侧栏绑定目标并显式实测',panelState);if(version==='2.12.0')await until(()=>cdp.evaluate("document.getElementById('health-policy').textContent.includes('WebRTC')",panel.sid),'WebRTC 策略回读');entry.截图说明='侧栏作为独立扩展页加载，目标网页保持活动。';await cdp.call('Emulation.setDeviceMetricsOverride',{width:380,height:830,deviceScaleFactor:1,mobile:false},panel.sid);
    assert.equal(await cdp.evaluate("document.getElementById('site-name').textContent",panel.sid),'timezone-compat.test');
    const layout=await cdp.evaluate('({width:innerWidth,content:document.documentElement.scrollWidth})',panel.sid);
    assert.ok(layout.content<=layout.width,'侧栏出现横向滚动');check('380px 侧栏宽度',layout);
@@ -118,7 +118,7 @@ async function main(){
    await until(()=>cdp.evaluate('document.visibilityState==="visible" && document.querySelector(".brand img").naturalWidth===128',panel.sid),'侧栏图标已加载并可见');
    const shot=await cdp.call('Page.captureScreenshot',{format:'png'},panel.sid);await fs.writeFile(path.join(reportDir,name+'-panel.png'),Buffer.from(shot.data,'base64'));
    await cdp.call('Page.bringToFront',{},page.sid);
-   if(version==='2.11.0'&&!screenshotOnly)await require('./region-browser.cjs')({panel,cdp,newPage,origin,other,until,ev,check,rpc,request,statusFor});
+   if(version==='2.12.0'&&!screenshotOnly)await require('./region-browser.cjs')({panel,cdp,newPage,origin,other,until,ev,check,rpc,request,statusFor});
    }
    const statusFor=async t=>(await request({op:'status',tabId:t.id,url:t.url})).state;
    const read=async()=>(await statusFor(tab)).timezoneRuntime;

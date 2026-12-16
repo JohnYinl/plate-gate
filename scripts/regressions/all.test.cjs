@@ -36,3 +36,5 @@ require('./modules.test.cjs');
 require('./webrtc-policy.test.cjs');
 
 require('./fallback.test.cjs');
+
+require('./precision.test.cjs');

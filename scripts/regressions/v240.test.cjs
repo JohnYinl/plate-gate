@@ -118,7 +118,7 @@ test('240 验收补充：旧存储真实初始化默认不扫描，默认合法i
  assert.deepEqual(s.attaches,[]);assert.equal(h.reloads().length,0);
 });
 test('241 版本切片：manifest、侧栏与说明为2.4.1，保留schema4和原权限',()=>{
- const fs=require('node:fs'),path=require('node:path'),root=path.join(__dirname,'../../src');const manifest=JSON.parse(fs.readFileSync(path.join(root,'manifest.json')));assert.equal(manifest.version,'2.11.0');assert.deepEqual(manifest.permissions,['storage','alarms','debugger','scripting','tabs','webNavigation','privacy','notifications','declarativeNetRequest','sidePanel']);assert.match(fs.readFileSync(path.join(root,'sidepanel.html'),'utf8'),/PlateGate · 地域切换 2\.11\.0/);assert.match(fs.readFileSync(path.join(root,'README.md'),'utf8'),/schemaVersion":5/);
+ const fs=require('node:fs'),path=require('node:path'),root=path.join(__dirname,'../../src');const manifest=JSON.parse(fs.readFileSync(path.join(root,'manifest.json')));assert.equal(manifest.version,'2.12.0');assert.deepEqual(manifest.permissions,['storage','alarms','debugger','scripting','tabs','webNavigation','privacy','notifications','declarativeNetRequest','sidePanel']);assert.match(fs.readFileSync(path.join(root,'sidepanel.html'),'utf8'),/PlateGate · 地域切换 2\.12\.0/);assert.match(fs.readFileSync(path.join(root,'README.md'),'utf8'),/schemaVersion":5/);
 });
 test('240 配置切片：默认和严格旧文档关闭独立Worker，新schema4严格往返',async()=>{
  const h=harness();const s=await wire(h,{op:'snapshot'});assert.ok(s.config.workerConfig,'缺少独立Worker默认配置');assert.deepEqual(clone(s.config.workerConfig),{sharedWorkerEnabled:false});

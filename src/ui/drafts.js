@@ -1,4 +1,4 @@
-import { $, checked, dirty, invalidatePreview, list, message, notice, on, render, sectionBaselines, sectionEdits, sections, text, value } from '../sidepanel.js';
+import { readPrecision, $, checked, dirty, invalidatePreview, list, message, notice, on, render, sectionBaselines, sectionEdits, sections, text, value } from '../sidepanel.js';
 import { panelState } from './panel-state.js';
 import { ConfigurationDiff } from '../configuration-diff.js';
 import { readRegionPreset, restorePresetEditor } from './presets.js';
@@ -33,7 +33,7 @@ function sectionDraft(section){
   c.languageConfig={enabled:$('language-enabled').checked,language:$('language').value,languages:list($('languages').value),acceptLanguage:$('accept-language').value};
   c.timezoneConfig={enabled:$('timezone-enabled').checked,mode:$('timezone-mode').value,timezone:$('timezone').value,nativeEnhancement:$('timezone-native').checked};
   const number=id=>$(id).value.trim()===''?null:Number.isFinite(Number($(id).value))?Number($(id).value):$(id).value;
-  c.manualLocationConfig={enabled:$('manual-enabled').checked,latitude:number('manual-lat'),longitude:number('manual-lng')};
+  c.manualLocationConfig={enabled:$('manual-enabled').checked,latitude:number('manual-lat'),longitude:number('manual-lng'),...readPrecision()};
  }else if(section==='scope'){c.siteScopeConfig.mode=$('scope-mode').value;c.siteScopeConfig.domains=list($('scope-domains').value);}
  else if(section==='exclusions')c.excludedDomains=list($('excluded-domains').value);
  else if(section==='webrtc')c.webRtcConfig={globalMode:$('webrtc-mode').value};

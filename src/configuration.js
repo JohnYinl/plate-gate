@@ -1,3 +1,4 @@
+import { validPrecision } from './background/precision.js';
 import { EnvironmentStore, getSiteScopeConfig } from './background/environment-store.js';
 import { applyWebRtcSettings, normalizeWebRtcConfig } from './background/webrtc.js';
 import { DEFAULT_WEBRTC_CONFIG, getExtensionEnabled } from './background/platform.js';
@@ -39,10 +40,11 @@ function validateRegionLanguage(l){
  if(!/^[A-Za-z0-9*,-]+(?:;q=(?:0(?:\.\d{1,3})?|1(?:\.0{1,3})?))?(?:,[A-Za-z0-9*-]+(?:;q=(?:0(?:\.\d{1,3})?|1(?:\.0{1,3})?))?)*$/.test(l.acceptLanguage))configError('Accept-Language 无效');
 }
 function regionSchema(config){
+ if(config?.manualLocationConfig&&Object.hasOwn(config.manualLocationConfig,'precision'))return 7;
  return Array.isArray(config?.locationPresets)&&config.locationPresets.some(p=>p&&Object.hasOwn(p,'plan'))?6:5;
 }
 function validatePreset(p,version,names){
- const extended=version===6&&p&&Object.hasOwn(p,'plan');
+ const extended=version>=6&&p&&Object.hasOwn(p,'plan');
  const keys=['name','latitude','longitude','timezone'];
  if(extended)keys.push('plan');
  exactObject(p,keys,'地区方案');
@@ -63,14 +65,14 @@ function validatePreset(p,version,names){
 function applyRegionPlan(c,p){
  validatePreset(p,6,new Set());
  const plan=p.plan||{location:'fixed',timezone:'fixed',language:null};
- if(plan.location==='fixed')c.manualLocationConfig={enabled:true,latitude:p.latitude,longitude:p.longitude};
+ if(plan.location==='fixed')c.manualLocationConfig={...c.manualLocationConfig,enabled:true,latitude:p.latitude,longitude:p.longitude};
  if(plan.location==='auto')c.manualLocationConfig.enabled=false;
  if(plan.timezone==='fixed')c.timezoneConfig={...c.timezoneConfig,enabled:true,mode:'manual',timezone:p.timezone};
  if(plan.timezone==='auto')c.timezoneConfig={...c.timezoneConfig,enabled:true,mode:'auto'};
  if(plan.language)c.languageConfig=plan.language.enabled?JSON.parse(JSON.stringify(plan.language)):{...c.languageConfig,enabled:false};
 }
 function validateConfigurationDocument(doc) {
- exactObject(doc,['format','schemaVersion','config'],'文档');if(doc.format!=='ip-geolocation'||![2,3,4,5,6].includes(doc.schemaVersion))configError('不支持的格式或版本');
+ exactObject(doc,['format','schemaVersion','config'],'文档');if(doc.format!=='ip-geolocation'||![2,3,4,5,6,7].includes(doc.schemaVersion))configError('不支持的格式或版本');
  const keys=doc.schemaVersion>=4?CONFIG_KEYS:CONFIG_KEYS.filter(k=>k!=='workerConfig');
  const legacy=doc.schemaVersion===2;exactObject(doc.config,legacy?[...keys,'proxyConfig']:keys,'配置');
  const c=JSON.parse(JSON.stringify(doc.config));if(legacy){
@@ -81,7 +83,9 @@ function validateConfigurationDocument(doc) {
  exactObject(c.workerConfig,['sharedWorkerEnabled'],'独立Worker');booleanValue(c.workerConfig.sharedWorkerEnabled);
  validateRegionLanguage(c.languageConfig);
  const t=c.timezoneConfig;exactObject(t,doc.schemaVersion>=5?['enabled','mode','timezone','nativeEnhancement']:['enabled','mode','timezone'],'时区');if(doc.schemaVersion<5)t.nativeEnhancement=false;booleanValue(t.enabled);booleanValue(t.nativeEnhancement);if(!['auto','manual'].includes(t.mode))configError('时区模式');validTimezone(t.timezone,t.mode==='manual');
- const m=c.manualLocationConfig;exactObject(m,['enabled','latitude','longitude'],'手动位置');booleanValue(m.enabled);
+ const m=c.manualLocationConfig;exactObject(m,doc.schemaVersion===7?['enabled','latitude','longitude','precision']:['enabled','latitude','longitude'],'位置');
+ if(doc.schemaVersion===7&&!validPrecision(m.precision))configError('请检查定位精度（1–10000 米，下限不能超过上限）和浮动半径（50–10000 米）');
+ booleanValue(m.enabled);
  if(m.enabled||m.latitude!==null||m.longitude!==null){validCoordinate(m.latitude,90);validCoordinate(m.longitude,180);}
  const s=c.siteScopeConfig;exactObject(s,['mode','domains','excludedDomains'],'生效范围');if(!['all','custom'].includes(s.mode))configError('范围模式');domainList(s.domains);domainList(s.excludedDomains);domainList(c.excludedDomains);
  if(JSON.stringify(s.excludedDomains)!==JSON.stringify(c.excludedDomains))configError('排除列表不一致');

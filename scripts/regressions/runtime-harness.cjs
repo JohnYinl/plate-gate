@@ -25,7 +25,7 @@ function harness(session = {}) {
     privacy:{network:{webRTCIPHandlingPolicy:{get:dual(()=>({value:policy||'default',levelOfControl:policy?'controlled_by_this_extension':'controllable_by_this_extension'})),clear:dual(()=>{policy=null}),set:dual(o=>{policy=o.value}),accept:(o,cb)=>{policy=o.value;cb()}}}},
     alarms:{create:(...a)=>calls.push(['alarm',...a]),onAlarm:event('alarm')},notifications:{create:noop}
   };
-  const ctx=vm.createContext({chrome,URL,AbortController,navigator:{languages:['en-US'],language:'en-US',userAgent:'test',platform:'Win32'},console:{log(){},warn(){},error(){},info(){}},setInterval:()=>1,clearInterval(){},setTimeout,clearTimeout,fetch:async()=>{throw Error('network disabled in regression');}});
+  const ctx=vm.createContext({chrome,crypto:globalThis.crypto,URL,AbortController,navigator:{languages:['en-US'],language:'en-US',userAgent:'test',platform:'Win32'},console:{log(){},warn(){},error(){},info(){}},setInterval:()=>1,clearInterval(){},setTimeout,clearTimeout,fetch:async()=>{throw Error('network disabled in regression');}});
   // Isolate only the final startup invocation; all functions/listeners execute unchanged.
   assert.ok(source.trimEnd().endsWith('initializeExtension();'));
   require('./module-fixture.cjs').load(ctx,'background.js');

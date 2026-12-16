@@ -1,3 +1,4 @@
+import { validPrecision, resolvePoint } from './precision.js';
 import { DEFAULT_LANGUAGE_CONFIG } from './platform.js';
 
 export { buildProfile, coordinateNumber, hostnameOf, isAttachableUrl, isHostnameUserExcluded, isPrivateOrLocalHostname, isUrlInSiteScope, normalizeDomainList, normalizeLanguageConfig, normalizeManualLocationConfig, normalizeSiteScopeConfig, normalizeTimezoneConfig, resolveTimezone };
@@ -85,7 +86,8 @@ function normalizeManualLocationConfig(config = {}) {
   return {
     enabled: Boolean(config.enabled) && valid,
     latitude: valid ? latitude : null,
-    longitude: valid ? longitude : null
+    longitude: valid ? longitude : null,
+    ...(validPrecision(config.precision)?{precision:{...config.precision}}:{})
   };
 }
 
@@ -214,18 +216,7 @@ function buildProfile(snapshot, seedKey, navigator) {
     locale: languageConfig.enabled ? languageToLocale(language) : '',
     timezone: timezoneState.timezone || '',
     nativeTimezoneEnhancement: snapshot.timezoneConfig.nativeEnhancement,
-    location: hasLocation
-      ? (() => {
-          const j = seededGeoJitter(seedKey);
-          return {
-            // Clamp only at the geographic boundary; seed/amplitude and ordinary
-            // site offsets stay unchanged. No wrap across the opposite pole/date line.
-            latitude: Math.max(-90, Math.min(90, latitude + j.dLat)),
-            longitude: Math.max(-180, Math.min(180, longitude + j.dLng)),
-            accuracy: 50
-          };
-        })()
-      : null,
+    location: hasLocation ? resolvePoint(snapshot,seedKey,navigator,latitude,longitude,seededGeoJitter) : null,
     country: snapshot.lastLocation?.country || null
   };
 }

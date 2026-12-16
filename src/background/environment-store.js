@@ -1,3 +1,4 @@
+import { precisionClock } from './precision.js';
 import { DEFAULT_LANGUAGE_CONFIG, DEFAULT_SITE_SCOPE_CONFIG, DEFAULT_TIMEZONE_CONFIG, EXCLUDED_DOMAINS_KEY, EXTENSION_ENABLED_KEY, LANGUAGE_STORAGE_KEY, MANUAL_LOCATION_KEY, SITE_SCOPE_STORAGE_KEY, TIMEZONE_STORAGE_KEY } from './platform.js';
 import { buildProfile, hostnameOf, isUrlInSiteScope, normalizeDomainList, normalizeLanguageConfig, normalizeManualLocationConfig, normalizeSiteScopeConfig, resolveTimezone } from './environment.js';
 
@@ -59,8 +60,40 @@ const EnvironmentStore = (() => {
     };
   }
 
+  let installation, session, scheduled=0, clockRevision=-1;
+  async function scheduleClock(state,next){
+    if(state.revision<clockRevision)return;
+    clockRevision=state.revision;
+    if(scheduled===next)return;
+    scheduled=next;
+    try{
+      if(next)await chrome.alarms.create('precisionBoundary',{when:next});
+      else await chrome.alarms.clear('precisionBoundary');
+    }catch{
+      scheduled=0;
+      console.warn('位置更新提醒设置失败');
+    }
+  }
+  function getKey(area,name){
+    return area.get(name).then(async data=>{
+      if(typeof data[name]==='string'&&data[name].length===36)return data[name];
+      const key=globalThis.crypto.randomUUID();
+      await area.set({[name]:key});
+      return key;
+    });
+  }
   async function read() {
-    return decode(await chrome.storage.local.get(keys));
+    const state=decode(await chrome.storage.local.get(keys));
+    const p=state.manualLocationConfig.precision;
+    if(!p){await scheduleClock(state,0);return state;}
+    // Share concurrent first reads and retry on a later request if storage fails.
+    state.installKey=await (installation??=getKey(chrome.storage.local,'precisionInstallKey').catch(e=>{installation=null;throw e;}));
+    const token=p.position==='approximate'&&p.cadence==='session'
+      ?await (session??=getKey(chrome.storage.session,'precisionSessionKey').catch(e=>{session=null;throw e;})):null;
+    const clock=precisionClock(p,state.installKey,token,Date.now());
+    state.pointEpoch=clock.epoch;
+    await scheduleClock(state,state.enabled?clock.next:0);
+    return state;
   }
 
   async function forUrl(url) {

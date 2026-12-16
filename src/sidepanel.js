@@ -9,7 +9,7 @@ import { RegionStatusText } from './ui/status-text.js';
 import { ConfigurationDiff } from './configuration-diff.js';
 import { refreshWebRtc, invalidateApplicationTarget, readApplicationReport } from './ui/reports.js';
 
-export { $, checked, chooseOptions, dirty, invalidatePreview, list, markDirty, message, mountSidepanel, mutate, notice, numberInput, on, render, sectionBaselines, sectionEdits, sections, text, transitionFailed, value };
+export { readPrecision, $, checked, chooseOptions, dirty, invalidatePreview, list, markDirty, message, mountSidepanel, mutate, notice, numberInput, on, render, sectionBaselines, sectionEdits, sections, text, transitionFailed, value };
 
 // The single sidebar uses the background configuration API. The DOM is presentation,
 // not an independent configuration store. Draft sections are never silently replaced.
@@ -20,13 +20,29 @@ let targets=[], saving=false;
 function invalidatePreview(){panelState.transferGeneration++;panelState.preview=null;if($('confirm-import'))$('confirm-import').disabled=true;text('import-effect','预览无效或尚未校验，请重新预览；旧内容不可导入。');$('import-diff')?.replaceChildren();}
 const dirty=new Set(),sectionEdits={},sectionBaselines={};
 
-const sections={environment:['language-enabled','language','languages','accept-language','timezone-enabled','timezone-mode','timezone','timezone-native','manual-enabled','manual-lat','manual-lng'],scope:['scope-mode','scope-domains'],exclusions:['excluded-domains'],webrtc:['webrtc-mode'],worker:['worker-enabled'],presets:['preset-location-mode','preset-zone-mode','preset-language-mode','preset-languages','preset-header','preset-name','preset-timezone','preset-lat','preset-lng'],transfer:['import-text']};
+const sections={environment:['language-enabled','language','languages','accept-language','timezone-enabled','timezone-mode','timezone','timezone-native','manual-enabled','manual-lat','manual-lng','geo-accuracy','geo-min','geo-max','geo-position','geo-radius','geo-cadence'],scope:['scope-mode','scope-domains'],exclusions:['excluded-domains'],webrtc:['webrtc-mode'],worker:['worker-enabled'],presets:['preset-location-mode','preset-zone-mode','preset-language-mode','preset-languages','preset-header','preset-name','preset-timezone','preset-lat','preset-lng'],transfer:['import-text']};
 function message(op,data={}){return new Promise((resolve,reject)=>chrome.runtime.sendMessage({action:'v2',op,...data},r=>{if(chrome.runtime.lastError)reject(Error(chrome.runtime.lastError.message));else if(!r||r.status!=='ok')reject(Object.assign(Error(r?.message||'后台无响应'),r?.saved===true?{saved:true,revision:r.revision,pendingApplication:r.pendingApplication}:{}));else resolve(r);}));}
 function notice(text,error=false){$('notice').textContent=text;$('notice').className=error?'error':'';}
 function text(id,value){if($(id))$(id).textContent=value;}
 function value(id,v){if($(id))$(id).value=v??'';}
 function checked(id,v){if($(id))$(id).checked=!!v;}
 function list(v){return v.split(/[\n,]+/).map(s=>s.trim()).filter(Boolean);}
+function displayPrecision(){
+ const mode=$('geo-accuracy').value;
+ $('geo-min-row').hidden=mode==='auto';
+ $('geo-max-row').hidden=mode!=='range';
+ $('geo-area').hidden=$('geo-position').value!=='approximate';
+ text('geo-min-caption',mode==='range'?'下限（米）':'精度（米）');
+ text('geo-accuracy-help',mode==='auto'?'桌面设备 35–100 米，移动设备 5–15 米。同一地区保持稳定。':mode==='range'?'在上下限内为当前地区选定一个稳定值。':'可填 1–10000 米的整数，默认 50 米。');
+}
+function readPrecision(){
+ const accuracy=$('geo-accuracy').value,position=$('geo-position').value;
+ const min=accuracy==='auto'?50:Number($('geo-min').value);
+ if(position==='site'&&accuracy==='fixed'&&min===50)return {};
+ return {precision:{accuracy,min,max:accuracy==='range'?Number($('geo-max').value):min,position,
+   radius:position==='approximate'?Number($('geo-radius').value):500,
+   cadence:position==='approximate'?$('geo-cadence').value:'never'}};
+}
 function numberInput(id){const v=$(id).value.trim();if(!v)throw Error('坐标或端口不能为空');const n=Number(v);if(!Number.isFinite(n))throw Error('请输入完整数值');return n;}
 function chooseOptions(id,entries,placeholder){const el=$(id);if(!el)return;const selected=el.value;el.replaceChildren();const first=document.createElement('option');first.value='';first.textContent=placeholder;el.append(first);for(const [v,label]of entries){const o=document.createElement('option');o.value=String(v);o.textContent=label;el.append(o);}el.value=entries.some(([v])=>String(v)===selected)?selected:'';}
 function transitionFailed(s=panelState.uiState){return s?.pendingApplication?.reason==='EXTENSION_TRANSITION_FAILED';}
@@ -39,6 +55,10 @@ function render(s,force=false){
   const l=c.languageConfig,t=c.timezoneConfig,m=c.manualLocationConfig;
   checked('language-enabled',l.enabled);value('language',l.language);value('languages',l.languages.join(','));value('accept-language',l.acceptLanguage);
   checked('timezone-enabled',t.enabled);checked('timezone-native',t.nativeEnhancement===true);value('timezone-mode',t.mode);value('timezone',t.timezone);checked('manual-enabled',m.enabled);value('manual-lat',m.latitude);value('manual-lng',m.longitude);
+  const p=m.precision;
+  value('geo-accuracy',p?.accuracy??'fixed');value('geo-min',p?.min??50);value('geo-max',p?.max??100);
+  value('geo-position',p?.position??'site');value('geo-radius',p?.radius??500);value('geo-cadence',p?.cadence??'never');
+  displayPrecision();
  }
  if(force||!dirty.has('scope')){value('scope-mode',c.siteScopeConfig.mode);value('scope-domains',c.siteScopeConfig.domains.join('\n'));}
  if(force||!dirty.has('exclusions'))value('excluded-domains',c.excludedDomains.join('\n'));
@@ -128,7 +148,7 @@ async function saveSection(section,applyOpenTabs=false){
   c.languageConfig={enabled:$('language-enabled').checked,language:$('language').value.trim(),languages:list($('languages').value),acceptLanguage:$('accept-language').value.trim()};
   c.timezoneConfig={enabled:$('timezone-enabled').checked,mode:$('timezone-mode').value,timezone:$('timezone').value.trim(),nativeEnhancement:$('timezone-native').checked};
   const hasCoords=$('manual-lat').value.trim()!==''||$('manual-lng').value.trim()!=='';
-  c.manualLocationConfig={enabled:$('manual-enabled').checked,latitude:hasCoords||$('manual-enabled').checked?numberInput('manual-lat'):null,longitude:hasCoords||$('manual-enabled').checked?numberInput('manual-lng'):null};
+  c.manualLocationConfig={enabled:$('manual-enabled').checked,latitude:hasCoords||$('manual-enabled').checked?numberInput('manual-lat'):null,longitude:hasCoords||$('manual-enabled').checked?numberInput('manual-lng'):null,...readPrecision()};
  }else if(section==='scope'){
   c.siteScopeConfig={...c.siteScopeConfig,mode:$('scope-mode').value,domains:list($('scope-domains').value)};
  }else if(section==='exclusions'){
@@ -186,6 +206,7 @@ function mountSidepanel() {
   chrome.tabs.onUpdated.addListener((id,change)=>{if(change.url||change.status==='loading')invalidateApplicationTarget(id);if(id===panelState.target?.id&&(change.url||change.status==='loading'))invalidateObservation('页面导航，旧检测过时');if(id===panelState.target?.id||change.url)return followActiveTarget().catch(e=>notice(e.message,true));});
   chrome.tabs.onRemoved.addListener(id=>{invalidateApplicationTarget(id);if(id===panelState.target?.id)invalidateObservation('目标已关闭，未检测');return followActiveTarget().catch(e=>notice(e.message,true));});
   for(const [section,ids]of Object.entries(sections))for(const id of ids)for(const event of ['input','change'])if($(id))$(id).addEventListener(event,()=>markDirty(section));
+  for(const id of ['geo-accuracy','geo-position'])on(id,'change',displayPrecision);
   on('timezone','input',()=>{checked('timezone-enabled',true);value('timezone-mode','manual');notice('已选择固定时区；保存后生效。');});
   for(const id of ['manual-lat','manual-lng'])on(id,'input',()=>{checked('manual-enabled',true);notice('已选择手动坐标；两项填写完整并保存后生效。');});
   chrome.storage.onChanged.addListener(async(changes,area)=>{

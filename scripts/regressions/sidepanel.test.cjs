@@ -69,7 +69,7 @@ test('2.1 confirm-import error restores current preview eligibility',async()=>{
 });
 test('2.1 icon entry uses sidePanel behavior and retires popup/options',async()=>{
  const fs=require('node:fs'),path=require('node:path');const root=path.join(__dirname,'../../src');const m=JSON.parse(fs.readFileSync(path.join(root,'manifest.json')));
- assert.equal(m.version,'2.11.0');assert.equal(m.side_panel.default_path,'sidepanel.html');assert.ok(m.permissions.includes('sidePanel'));assert.equal(m.action.default_popup,undefined);assert.equal(m.options_page,undefined);
+ assert.equal(m.version,'2.12.0');assert.equal(m.side_panel.default_path,'sidepanel.html');assert.ok(m.permissions.includes('sidePanel'));assert.equal(m.action.default_popup,undefined);assert.equal(m.options_page,undefined);
  const h=harness();let behavior;h.chrome.sidePanel={setPanelBehavior:async v=>behavior=v};await h.run('initializeSidePanel()');assert.equal(behavior.openPanelOnActionClick,true);
  assert.equal(fs.existsSync(path.join(root,'popup.html')),false);assert.equal(fs.existsSync(path.join(root,'options.html')),false);
 });

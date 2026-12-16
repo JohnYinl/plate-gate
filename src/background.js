@@ -1,3 +1,5 @@
+import { EnvironmentStore } from './background/environment-store.js';
+import { refreshDebuggerEnvironment } from './background/reconcile.js';
 import { ALARM_NAME } from './background/platform.js';
 import { updateGeolocation } from './background/location.js';
 import { initializeExtension } from './background/lifecycle.js';
@@ -6,6 +8,13 @@ import './background/debugger-events.js';
 import './background/messages.js';
 
 chrome.alarms.onAlarm.addListener((alarm) => {
+  if (alarm.name === 'precisionBoundary') {
+    EnvironmentStore.read().then(state=>{
+      const p=state.manualLocationConfig.precision;
+      if(state.enabled && p?.position==='approximate' && ['hour','day'].includes(p.cadence))
+        return refreshDebuggerEnvironment({reload:false});
+    }).catch(error=>console.warn('位置周期更新未完全送达',error.message));
+  }
   if (alarm.name === ALARM_NAME) {
     updateGeolocation();
   }

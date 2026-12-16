@@ -5,7 +5,7 @@ import { showDiff } from './drafts.js';
 
 export { mountTransfer };
 
-async function downloadConfiguration(legacy=false){if(legacy&&panelState.uiState.config.locationPresets.some(p=>p.plan)&&!confirm('回退文件将省略所有新版地域预设，继续吗？'))return;if(!confirm('导出包含站点和位置信息的敏感本地 JSON 文件？'))return;const {document:doc}=await message(legacy===5?'exportV5':legacy?'exportLegacy':'export');const url=URL.createObjectURL(new Blob([JSON.stringify(doc,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='plate-gate-schema'+doc.schemaVersion+(legacy?'-rollback':'')+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);notice(legacy?'已生成回退配置，不含新版地域预设':'已生成配置文件（不含运行态/诊断）');}
+async function downloadConfiguration(legacy=false){if(legacy&&(panelState.uiState.config.manualLocationConfig?.precision||panelState.uiState.config.locationPresets.some(p=>p.plan))&&!confirm('回退文件将省略新版地域预设和位置精度设置，继续吗？'))return;if(!confirm('导出包含站点和位置信息的敏感本地 JSON 文件？'))return;const {document:doc}=await message(legacy===5?'exportV5':legacy?'exportLegacy':'export');const url=URL.createObjectURL(new Blob([JSON.stringify(doc,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='plate-gate-schema'+doc.schemaVersion+(legacy?'-rollback':'')+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);notice(legacy?'已生成回退配置，不含新版地域预设和位置精度设置':'已生成配置文件（不含运行态/诊断）');}
 
 function effectiveImportConfig(){
  if(!panelState.preview||panelState.preview.revision!==panelState.uiState.revision)throw Error('导入预览已过期，请重新校验');

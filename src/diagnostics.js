@@ -73,7 +73,7 @@ async function runSelfCheck(tabId,expectedUrl,includeGeolocation=false){
  const timezone=timezoneComparison.equivalent;
  const toleranceDegrees=0.001,g=actual.geolocation,c=configured.location;
  const location=applicability.location&&g?.status==='success'&&Number.isFinite(g.latitude)&&Number.isFinite(g.longitude)?Math.abs(g.latitude-c.latitude)<=toleranceDegrees&&Math.abs(g.longitude-c.longitude)<=toleranceDegrees:null;
- const locationComparison={toleranceDegrees,reason:'经纬度各轴绝对差均 ≤ 0.001 度才视为一致；这是角度容差，不是精确米值（经度距离随纬度变化），也不是设备定位精度。配置已包含按站点固定的微偏移，不能据此推断真实位置。'+(!applicability.location?'此能力不适用，不参与伪装比较。':g?.status!=='success'?'定位尚未成功实测，不参与比较。':'')};
+ const locationComparison={toleranceDegrees,reason:'经纬度各轴绝对差均 ≤ 0.001 度才视为一致；这是角度容差，不是精确米值（经度距离随纬度变化），也不是设备定位精度。目标坐标已计入所选位置策略，默认会按网站微偏移。'+(!applicability.location?'此能力不适用，不参与伪装比较。':g?.status!=='success'?'定位尚未成功实测，不参与比较。':'')};
  return {actual,configured,applicability,comparison:{timezone:timezoneComparison,location:locationComparison},checkedAt:new Date().toISOString(),scope:'当前主 frame 页面 JavaScript；未验证请求头、其他 iframe 或 worker；JS结果不证明原生覆盖；首次同步读取可能原生',matches:{timezone,location,language:applicability.language?actual.language===configured.language:null,languages:applicability.language?JSON.stringify(actual.languages)===JSON.stringify(configured.languages):null}};
 }
 // Manual, read-only state summary. Never call environment application, probes,

@@ -36,6 +36,7 @@ async function handleV2(r){
   case 'exportV5':
   case 'exportLegacy':{
    const document=await exportConfiguration();
+   delete document.config.manualLocationConfig.precision;
    const presets=document.config.locationPresets;
    document.config.locationPresets=presets.filter(p=>!p.plan);
    if(r.op==='exportV5'){document.schemaVersion=5;return {document,omitted:presets.length-document.config.locationPresets.length};}

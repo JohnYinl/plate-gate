@@ -4,6 +4,19 @@ module.exports=async({panel,cdp,newPage,origin,other,until,ev,check,rpc,request,
  const run=expr=>cdp.evaluate(expr.replaceAll("$('","document.getElementById('"),panel.sid);
 
  assert.equal(await run("$('map-frame').getAttribute('src')"),null);
+ const geoFields=await run(`(()=>{
+  document.querySelectorAll('nav button')[1].click();
+  $('fold-environment').open=true;$('fold-precision').open=true;
+  const set=(name,value)=>{const el=$('geo-'+name);el.value=value;el.dispatchEvent(new Event('change',{bubbles:true}));};
+  set('accuracy','range');set('position','approximate');
+  const visible=['max-row','area','radius','cadence'].every(id=>$('geo-'+id).getBoundingClientRect().width>0);
+  const width=document.documentElement.scrollWidth;
+  set('accuracy','fixed');set('position','site');
+  $('undo-environment').click();$('fold-precision').open=false;
+  return {visible,width,fits:width<=innerWidth};
+ })()`);
+ assert.ok(geoFields.visible && geoFields.fits,JSON.stringify(geoFields));
+ check('侧栏精度设置展开及撤销',geoFields);
  const layout=await run(`(()=>{
  document.querySelectorAll('nav button')[1].click();$('fold-presets').open=true;
  for(const [field,v] of Object.entries({name:'Japan',lat:'35',lng:'139',timezone:'Asia/Tokyo','language-mode':'custom',languages:'ja-JP, ja',header:'ja-JP,ja;q=0.9'})){

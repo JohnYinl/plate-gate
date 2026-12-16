@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PlateGate · 地域切换 2.11.0</title>
+<title>PlateGate · 地域切换 2.12.0</title>
 <link rel="stylesheet" href="ui.css">
 <script type="module" src="panel-entry.js"></script>
 </head>
@@ -12,7 +12,7 @@
 <main>
 <header><div class="brand"><img src="icon.png" alt="" width="44" height="44"></div>
 <div>
-<small>PLATEGATE · 2.11.0</small>
+<small>PLATEGATE · 2.12.0</small>
 <h1>地域切换</h1>
 </div>
 <label class="switch">
@@ -129,6 +129,23 @@
 </details>
 <p class="hint">地图选点后请保存。经纬度可以是 0，不能留空。</p>
 </fieldset>
+<details id="fold-precision"><summary>定位精度与位置浮动</summary>
+<p class="hint">适用于自动定位和手动选点。切换地域预设时保留这组设置。</p>
+<label>网页看到的精度<select id="geo-accuracy">
+<option value="fixed">固定值</option><option value="auto">自动 · 按设备估算</option><option value="range">自定义范围</option></select></label>
+<div class="grid">
+<label id="geo-min-row"><span id="geo-min-caption">精度（米）</span><input id="geo-min" type="number" min="1" max="10000" step="1"></label>
+<label id="geo-max-row" hidden>上限（米）<input id="geo-max" type="number" min="1" max="10000" step="1"></label>
+</div>
+<p id="geo-accuracy-help" class="hint"></p>
+<label>网页看到的位置<select id="geo-position"><option value="site">按网站轻微偏移（原有方式）</option><option value="exact">使用原坐标</option><option value="approximate">在指定半径内浮动</option></select></label>
+<div id="geo-area" hidden>
+<label>最大偏移半径（50–10000 米）<input id="geo-radius" type="number" min="50" max="10000" step="1"></label>
+<label>何时换一个位置<select id="geo-cadence"><option value="never">保持不变</option><option value="session">每次启动浏览器</option><option value="hour">每小时</option><option value="day">每天</option></select></label>
+<p class="hint">同一周期内各网站获得同一位置。周期到达时尝试更新已打开的网页，不会刷新页面。已缓存的值可能不变。</p>
+</div>
+<p class="hint">精度是网页收到的误差半径。位置浮动才会改变实际提供的坐标。</p>
+</details>
 <p class="hint">「保存并应用」会刷新所有窗口中符合范围的网页，请先保存网页内容。加载中的网页稍后刷新。此操作不会改变代理或公网 IP。</p>
 <div class="actions"><button id="save-apply-environment" class="primary">保存并应用</button><button id="save-environment">仅保存，稍后应用</button></div>
 <button id="undo-environment">撤销此处修改</button></div></details></section>
@@ -201,7 +218,7 @@
 <div class="view" id="view-3" hidden><section id="transfer"><details id="fold-transfer"><summary>配置导入与导出</summary><div class="section-content"><p id="state-transfer" role="status">已保存</p>
 <p class="warning">导出含站点列表、语言、时区、坐标与地域预设，属于敏感本地文件。不要公开分享。运行状态、标签 ID、自检与诊断不会导出。</p>
 <button id="export-config">导出配置 JSON</button>
-<p class="hint">回退文件会省略新版地域预设。请先导出完整配置。</p><button id="export-v5">导出 2.6.0 回退配置</button>
+<p class="hint">回退文件会省略新版地域预设和位置精度设置。请先导出完整配置。</p><button id="export-v5">导出 2.6.0 回退配置</button>
 <button id="export-legacy">导出旧版回退配置</button>
 <label>选择本地 JSON 文件<input id="import-file" type="file" accept=".json,application/json">
 </label>
